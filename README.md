@@ -2,9 +2,11 @@
 
 [Connect an assistant](https://enshapeapp.com/integrations) · [Claude connector](https://claude.ai/directory/enshape) · [Browse restaurant guides](https://enshapeapp.com/restaurants) · [Open Enshape](https://enshapeapp.com/)
 
-Enshape is a private calorie and macro tracker for iOS, Android and the web. Connect a compatible assistant to search restaurant menus, compare orders with your remaining targets and log your choice. A free account includes 15 assistant tool attempts per UTC day. Your assistant provider may have separate plan requirements.
+Enshape is a private calorie and macro tracker for iOS, Android and the web. Connect a compatible assistant to search restaurant menus, compare orders with your remaining targets and log your choice. A free account includes 45 assistant tool attempts per UTC day. Your assistant provider may have separate plan requirements.
 
 **Remote Streamable HTTP endpoint** — `https://enshapeapp.com/mcp`
+
+With a compatible assistant, you can log up to eight confirmed foods for one meal and see your remaining daily targets in the same attempt.
 
 ## Try a lunch search
 
@@ -22,6 +24,8 @@ For another lunch, compare [CAVA’s Greek Goddess Steak Salad](https://enshapea
 
 ## Connect your account
 
+In [Muse](https://enshapeapp.com/integrations#muse), open Connectors. If Enshape is listed, select **Connect**, sign in to Enshape, review the account and permissions, then approve and return to Muse.
+
 Follow the [setup guide](https://enshapeapp.com/integrations) for ChatGPT, Claude and other clients. Approve only the permissions you want to share. Each person signs in to their own Enshape account through OAuth. Never paste a session token into chat. [Review or revoke access](https://enshapeapp.com/assistant-connections) at any time.
 
 For Codex CLI, run the following commands.
@@ -36,6 +40,10 @@ For Claude Code, run the following command and use `/mcp` in Claude Code to auth
 ```sh
 claude mcp add --transport http --scope user enshape https://enshapeapp.com/mcp
 ```
+
+## Log several foods together
+
+For a meal with known portions and nutrition, send the first food in `log_meal` and up to seven more in `additionalItems`. Set `includeDailySummary` to `true` to get the updated daily totals without a second call. The same option is available on `get_meals`, `log_food_reference` and `delete_meal`.
 
 ## Tools and permissions
 
