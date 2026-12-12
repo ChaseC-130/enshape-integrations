@@ -1,8 +1,10 @@
-# Enshape MCP · Find and log restaurant meals
+# Enshape MCP · Track restaurant meals and home cooking
 
 [Connect an assistant](https://enshapeapp.com/integrations) · [Claude connector](https://claude.ai/directory/enshape) · [Browse restaurant guides](https://enshapeapp.com/restaurants) · [Open Enshape](https://enshapeapp.com/)
 
-Enshape is a private calorie and macro tracker for iOS, Android and the web. Connect a compatible assistant to search restaurant menus, compare orders with your remaining targets and log your choice. A free account includes 45 assistant tool attempts per UTC day. Your assistant provider may have separate plan requirements.
+Enshape is a private calorie and macro tracker for iOS, Android and the web. **Enshape MCP 1.4.0** offers **26 tools** for searching menus, managing recipes and saved foods, and editing your diary. The restaurant catalog covers **51,000+ verified meals** and **200,000+ US restaurant locations**. Menus and availability vary by location.
+
+Free accounts include **45 assistant tool attempts per UTC day** across all connected assistants. One question can use several attempts. Your assistant provider may have separate plan requirements.
 
 **Remote Streamable HTTP endpoint** — `https://enshapeapp.com/mcp`
 
@@ -21,6 +23,12 @@ If you ate the sandwich, follow up with this.
 > Log one grilled chicken sandwich for lunch today using the matching menu entry. If the serving or nutrition differs, ask me first. Show me what you saved.
 
 For another lunch, compare [CAVA’s Greek Goddess Steak Salad](https://enshapeapp.com/restaurants/cava/under-600-calories) (470 kcal, 34 g protein) with a [Chipotle barbacoa bowl](https://enshapeapp.com/restaurants/chipotle-mexican-grill/under-600-calories) with brown rice, black beans, tomato salsa and romaine (540 kcal, 36 g protein). The bowl is an Enshape combination of ingredients. Check the current restaurant menu for changes.
+
+## Try a recipe you cook often
+
+> Find my saved chili recipe. I made six servings this time instead of four. Show me how the nutrition per serving would change. Wait for my approval before updating the recipe or logging a serving for dinner.
+
+If you logged a meal on the wrong day, you can move it without retyping the ingredients. If you ate the same lunch twice, ask for a copy instead.
 
 ## Connect your account
 
@@ -43,16 +51,26 @@ claude mcp add --transport http --scope user enshape https://enshapeapp.com/mcp
 
 ## Log several foods together
 
-For a meal with known portions and nutrition, send the first food in `log_meal` and up to seven more in `additionalItems`. Set `includeDailySummary` to `true` to get the updated daily totals without a second call. The same option is available on `get_meals`, `log_food_reference` and `delete_meal`.
+For a meal with known portions and nutrition, send the first food in `log_meal` and up to seven more in `additionalItems`. Set `includeDailySummary` to `true` to get the updated daily totals without a second call. The same option is available on `get_meals`, `log_food_reference`, `update_meal` and `delete_meal`.
 
 ## Tools and permissions
 
 The hosted service supports initialization and tool discovery before sign-in. Tool calls require authorization. Available tools depend on the permissions you grant. Refresh your client's tool list after changing permissions.
 
-- Search meals with `find_foods`, `get_usual_meals`, `recent_foods` and `get_nearby_meal_suggestions`. Request a missing restaurant with `request_restaurant`.
-- Review your diary with `get_meals`, `get_daily_summary`, `get_nutrition_targets` and `get_nutrition_trends`. Missing entries can make totals incomplete.
-- Confirm changes before using `log_food_reference`, `log_meal`, `delete_meal` or `update_nutrition_targets`. Prefer a catalog reference when available. Approve any estimates explicitly.
-- Check remaining usage with `get_account_status`. Setup, tool discovery and status checks do not use the free tool allowance. Searches, reads, saves, extra pages and retries count separately across all assistants. Premium offers higher usage. [Current limits and account details](https://enshapeapp.com/integrations).
+| Task | Tools |
+| --- | --- |
+| Search menus, nearby orders and barcodes | `find_foods`, `get_restaurant_menu`, `get_nearby_meal_suggestions`, `lookup_barcode`, `request_restaurant` |
+| Review diary entries and frequent meals | `get_meals`, `recent_foods`, `get_usual_meals` |
+| Create, edit or delete recipes | `get_recipes`, `save_recipe`, `delete_recipe` |
+| Manage the My Foods library | `get_saved_foods`, `save_food`, `delete_food` |
+| Log, edit, copy, move or delete entries | `log_meal`, `log_food_reference`, `update_meal`, `copy_meals`, `delete_meal` |
+| Check daily totals, trends and habits | `get_daily_summary`, `get_nutrition_trends`, `get_habit_stats` |
+| Review and change targets, rolling carryover and sugar display | `get_nutrition_targets`, `update_nutrition_targets` |
+| Check usage or request a subscription link | `get_account_status`, `create_upgrade_checkout` |
+
+Use `log_food_reference` to log a serving directly from a saved recipe, food or menu result. Confirm changes and approve any estimates explicitly. Target changes require separate write permission. A missing diary entry can make a daily total incomplete.
+
+Setup, tool discovery and account status checks do not use the free allowance. Searches, reads, saves, extra pages and retries count separately. [Check current limits](https://enshapeapp.com/integrations). Only request a private checkout link if you explicitly choose a paid plan.
 
 This repository contains public connection metadata for Enshape’s proprietary hosted service. [Official registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.enshapeapp%2Fenshape/versions/latest) · [Support](https://enshapeapp.com/feedback) · [Privacy](https://enshapeapp.com/privacy-policy) · [Terms](https://enshapeapp.com/terms-and-conditions)
 
