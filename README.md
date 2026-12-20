@@ -2,13 +2,17 @@
 
 [Connect an assistant](https://enshapeapp.com/integrations) · [Claude connector](https://claude.ai/directory/enshape) · [Browse restaurant guides](https://enshapeapp.com/restaurants) · [Open Enshape](https://enshapeapp.com/)
 
-Enshape is a private calorie and macro tracker for iOS, Android and the web. **Enshape MCP 1.4.0** offers **26 tools** for searching menus, managing recipes and saved foods, and editing your diary. The restaurant catalog covers **51,000+ verified meals** and **200,000+ US restaurant locations**. Menus and availability vary by location.
+Enshape is a private calorie and macro tracker for iOS, Android and the web. **Enshape MCP 2.0.0** offers **25 tools** for searching menus, managing recipes and saved foods, and editing your diary. The restaurant catalog covers **51,000+ verified meals** and **200,000+ US restaurant locations**. Menus and availability vary by location.
 
-Free accounts include **45 assistant tool attempts per UTC day** across all connected assistants. One question can use several attempts. Your assistant provider may have separate plan requirements.
+Free accounts include **60 assistant tool attempts per UTC day** across all connected assistants. One question can use several attempts. Your assistant provider may have separate plan requirements.
 
 **Remote Streamable HTTP endpoint** — `https://enshapeapp.com/mcp`
 
 With a compatible assistant, you can log up to eight confirmed foods for one meal and see your remaining daily targets in the same attempt.
+
+## Find a local menu
+
+Ask for “Five Guys Belfast” or “Pret UK” when portions differ. In Tokyo or Osaka, try “スタバ 抹茶” or “Starbucks Japan matcha”. Menu items show Japanese and English names together. Check the size and milk before logging. Nearby results may include individual items alongside reviewed combinations.
 
 ## Try a lunch search
 
@@ -36,11 +40,13 @@ In [Muse](https://enshapeapp.com/integrations#muse), open Connectors. If Enshape
 
 Follow the [setup guide](https://enshapeapp.com/integrations) for ChatGPT, Claude and other clients. Approve only the permissions you want to share. Each person signs in to their own Enshape account through OAuth. Never paste a session token into chat. [Review or revoke access](https://enshapeapp.com/assistant-connections) at any time.
 
-For Codex CLI, run the following commands.
+[Download the Enshape Codex connector](https://github.com/ChaseC-130/enshape-integrations/releases/download/v2.0.0/enshape-2.0.0.zip). It requests all five permissions for a full connection. Existing connections keep their original permissions until you reconnect.
+
+For Codex CLI, run the following commands to request all five permissions. Leave out permissions you do not want to grant.
 
 ```sh
 codex mcp add enshape --url https://enshapeapp.com/mcp
-codex mcp login enshape
+codex mcp login enshape --scopes meals:read,meals:write,meals:delete,feedback:write,targets:write
 ```
 
 For Claude Code, run the following command and use `/mcp` in Claude Code to authenticate.
@@ -66,11 +72,11 @@ The hosted service supports initialization and tool discovery before sign-in. To
 | Log, edit, copy, move or delete entries | `log_meal`, `log_food_reference`, `update_meal`, `copy_meals`, `delete_meal` |
 | Check daily totals, trends and habits | `get_daily_summary`, `get_nutrition_trends`, `get_habit_stats` |
 | Review and change targets, rolling carryover and sugar display | `get_nutrition_targets`, `update_nutrition_targets` |
-| Check usage or request a subscription link | `get_account_status`, `create_upgrade_checkout` |
+| Check usage and remaining limits | `get_account_status` |
 
 Use `log_food_reference` to log a serving directly from a saved recipe, food or menu result. Confirm changes and approve any estimates explicitly. Target changes require separate write permission. A missing diary entry can make a daily total incomplete.
 
-Setup, tool discovery and account status checks do not use the free allowance. Searches, reads, saves, extra pages and retries count separately. [Check current limits](https://enshapeapp.com/integrations). Only request a private checkout link if you explicitly choose a paid plan.
+Setup, tool discovery and account status checks do not use the free allowance. Searches, reads, saves, extra pages and retries count separately. [Check current limits](https://enshapeapp.com/assistant-limits). The connector cannot start a payment.
 
 This repository contains public connection metadata for Enshape’s proprietary hosted service. [Official registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.enshapeapp%2Fenshape/versions/latest) · [Support](https://enshapeapp.com/feedback) · [Privacy](https://enshapeapp.com/privacy-policy) · [Terms](https://enshapeapp.com/terms-and-conditions)
 
