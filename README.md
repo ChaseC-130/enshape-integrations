@@ -1,8 +1,8 @@
 # Enshape MCP · Track restaurant meals and home cooking
 
-[Connect an assistant](https://enshapeapp.com/integrations) · [Claude connector](https://claude.ai/directory/enshape) · [Browse restaurant guides](https://enshapeapp.com/restaurants) · [Open Enshape](https://enshapeapp.com/)
+[Connect an assistant](https://enshapeapp.com/integrations) · [Muse setup](https://enshapeapp.com/integrations#muse) · [ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6abca99f1e60819180b8c18d9e991193) · [Claude connector](https://claude.ai/directory/enshape) · [Browse restaurant guides](https://enshapeapp.com/restaurants) · [Open Enshape](https://enshapeapp.com/)
 
-Enshape is a private calorie and macro tracker for iOS, Android and the web. **Enshape MCP 2.0.0** offers **25 tools** for searching menus, managing recipes and saved foods, and editing your diary. The restaurant catalog covers **51,000+ verified meals** and **200,000+ US restaurant locations**. Menus and availability vary by location.
+Enshape is a private calorie and macro tracker for iOS, Android and the web. **Enshape MCP 2.1.0** offers **25 tools** for searching menus, managing recipes and saved foods, and editing your diary. The restaurant catalog covers **51,000+ verified meals** and **200,000+ US restaurant locations**. Menus and availability vary by location.
 
 Free accounts include **60 assistant tool attempts per UTC day** across all connected assistants. One question can use several attempts. Your assistant provider may have separate plan requirements.
 
@@ -10,9 +10,26 @@ Free accounts include **60 assistant tool attempts per UTC day** across all conn
 
 With a compatible assistant, you can log up to eight confirmed foods for one meal and see your remaining daily targets in the same attempt.
 
+## Start with a food label
+
+> Help me log breakfast from a nutrition label. Ask for the values you need, show the totals and wait for me to confirm.
+
+Give the serving size, servings eaten, calories, protein, carbs, fat and fiber per serving. Check the portion and date before confirming. Open your diary to see the result. If the optional summary fails, the receipt still confirms your save.
+
+| Assistant | Where to start | What to check |
+| --- | --- | --- |
+| [Muse](https://enshapeapp.com/integrations#muse) | Settings → Connectors | Look for Enshape and review requested access. |
+| [ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6abca99f1e60819180b8c18d9e991193) | Open the plugin and connect | Start a new chat with Enshape selected. |
+| [Claude](https://claude.ai/directory/enshape) | Connect through the directory | Enable the connector and check the tools available to your account. |
+| [Google Connected Apps](https://enshapeapp.com/integrations#gemini) | Where eligible | The Google interface covers daily summaries, trends and confirmed single-food logging only. |
+
+Tools depend on provider availability and permissions. Access expires after 30 days. Reconnect in your assistant when needed. When you reach a daily cap, stop until the stated reset time. A blocked call makes no change.
+
 ## Find a local menu
 
 Ask for “Five Guys Belfast” or “Pret UK” when portions differ. In Tokyo or Osaka, try “スタバ 抹茶” or “Starbucks Japan matcha”. Menu items show Japanese and English names together. Check the size and milk before logging. Nearby results may include individual items alongside reviewed combinations.
+
+For a custom lunch, ask a compatible assistant to total verified items from one regional menu. The menu preview supports up to eight distinct items with quantities. Missing nutrients stay unknown. Previewing never saves a meal.
 
 ## Try a lunch search
 
@@ -40,7 +57,7 @@ In [Muse](https://enshapeapp.com/integrations#muse), open Connectors. If Enshape
 
 Follow the [setup guide](https://enshapeapp.com/integrations) for ChatGPT, Claude and other clients. Approve only the permissions you want to share. Each person signs in to their own Enshape account through OAuth. Never paste a session token into chat. [Review or revoke access](https://enshapeapp.com/assistant-connections) at any time.
 
-[Download the Enshape Codex connector](https://github.com/ChaseC-130/enshape-integrations/releases/download/v2.0.0/enshape-2.0.0.zip). It requests all five permissions for a full connection. Existing connections keep their original permissions until you reconnect.
+[Download the Enshape Codex connector](https://github.com/ChaseC-130/enshape-integrations/releases/download/v2.1.0/enshape-2.1.0.zip). It requests all five permissions for a full connection. Existing connections keep their original permissions until you reconnect.
 
 For Codex CLI, run the following commands to request all five permissions. Leave out permissions you do not want to grant.
 
