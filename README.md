@@ -2,7 +2,7 @@
 
 [Connect an assistant](https://enshapeapp.com/integrations) · [Muse setup](https://enshapeapp.com/integrations#muse) · [ChatGPT plugin](https://chatgpt.com/plugins/plugin_asdk_app_6abca99f1e60819180b8c18d9e991193) · [Claude connector](https://claude.ai/directory/enshape) · [Browse restaurant guides](https://enshapeapp.com/restaurants) · [Open Enshape](https://enshapeapp.com/)
 
-Enshape is a private calorie and macro tracker for iOS, Android and the web. **Enshape MCP 2.1.0** offers **25 tools** for searching menus, managing recipes and saved foods, and editing your diary. The restaurant catalog covers **51,000+ verified meals** and **200,000+ US restaurant locations**. Menus and availability vary by location.
+Enshape is a private calorie and macro tracker for iOS, Android and the web. **Enshape MCP 2.2.0** offers **25 tools** for searching menus, managing recipes and saved foods, and editing your diary. The restaurant catalog covers **51,000+ verified meals** and **200,000+ US restaurant locations**. Menus and availability vary by location.
 
 Free accounts include **60 assistant tool attempts per UTC day** across all connected assistants. One question can use several attempts. Your assistant provider may have separate plan requirements.
 
@@ -31,6 +31,12 @@ Ask for “Five Guys Belfast” or “Pret UK” when portions differ. In Tokyo 
 
 For a custom lunch, ask a compatible assistant to total verified items from one regional menu. The menu preview supports up to eight distinct items with quantities. Missing nutrients stay unknown. Previewing never saves a meal.
 
+## Find a nearby meal
+
+> Find a lunch near me with at least 30 g of protein and under 650 calories.
+
+If your assistant shares an approximate location, Enshape uses it only for that search. Distances are estimates. If the assistant does not share usable coordinates, ask for a restaurant menu by name. A missing location does not use a diary attempt.
+
 ## Try a lunch search
 
 Paste this into a connected assistant such as Claude or ChatGPT.
@@ -57,7 +63,9 @@ In [Muse](https://enshapeapp.com/integrations#muse), open Connectors. If Enshape
 
 Follow the [setup guide](https://enshapeapp.com/integrations) for ChatGPT, Claude and other clients. Approve only the permissions you want to share. Each person signs in to their own Enshape account through OAuth. Never paste a session token into chat. [Review or revoke access](https://enshapeapp.com/assistant-connections) at any time.
 
-[Download the Enshape Codex connector](https://github.com/ChaseC-130/enshape-integrations/releases/download/v2.1.0/enshape-2.1.0.zip). It requests all five permissions for a full connection. Existing connections keep their original permissions until you reconnect.
+[Download the Enshape Codex connector](https://github.com/ChaseC-130/enshape-integrations/releases/download/v2.2.0/enshape-2.2.0.zip). It requests all five permissions for a full connection. Existing connections keep their original permissions until you reconnect.
+
+If the same assistant asks to connect again within two minutes, Enshape flags the recent connection. Check your account status in a new chat. If a meal save was interrupted, check your diary before repeating it.
 
 For Codex CLI, run the following commands to request all five permissions. Leave out permissions you do not want to grant.
 
