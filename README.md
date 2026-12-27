@@ -37,6 +37,8 @@ For a custom lunch, ask a compatible assistant to total verified items from one 
 
 If your assistant shares an approximate location, Enshape uses it only for that search. Distances are estimates. If the assistant does not share usable coordinates, ask for a restaurant menu by name. A missing location does not use a diary attempt.
 
+**For MCP clients** — With permission, send an approximate latitude and longitude in `params._meta["enshapeapp.com/userLocation"]` on the requested nearby call only. Omit both coordinates from the tool arguments. Clients already using `openai/userLocation` should send that key alone. See the [location sharing guide](https://enshapeapp.com/integrations#location-context). If you receive `MCP_LOCATION_REQUIRED`, offer a restaurant search by name with `get_restaurant_menu` or `find_foods`.
+
 ## Try a lunch search
 
 Paste this into a connected assistant such as Claude or ChatGPT.
